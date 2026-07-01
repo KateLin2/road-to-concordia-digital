@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Road to Concordia Companion</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="view is-visible" id="mainPage">
+        <section class="hero" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Road to Concordia</p>
+            <h1 id="page-title">Table Companion</h1>
+            <p class="hero-helper" id="heroHelper">Begin your quest by using the setup checklist.</p>
+            <div class="health-tracker" aria-live="polite">
+              <div>
+                <span class="health-label">Team Health</span>
+                <strong id="teamHealth">50</strong>
+              </div>
+              <div class="health-actions">
+                <button type="button" id="decreaseHealth" aria-label="Decrease team health">-1</button>
+                <button type="button" id="increaseHealth" aria-label="Increase team health">+1</button>
+                <button type="button" id="shrinkDamage">Shrink Damage -10</button>
+              </div>
+              <p class="health-warning" id="healthWarning" hidden>Warning: Team health is critically low!</p>
+            </div>
+          </div>
+          <div class="round-card" aria-live="polite">
+            <span class="round-label">Round</span>
+            <strong id="roundNumber">1</strong>
+            <p id="shrinkReminder">Map shrinks after round 2.</p>
+            <div class="status-strip compact" aria-label="Map shrinking reminder">
+              <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+              <div>
+                <strong id="shrinkTitle">Stable Route</strong>
+                <p id="shrinkDetail">Use this round to move, collect resources, or set up a debate encounter.</p>
+              </div>
+            </div>
+            <div class="round-actions">
+              <button type="button" id="prevRound" aria-label="Previous round">-</button>
+              <button type="button" id="nextRound">Next Round</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tool-grid" aria-label="Companion tools">
+          <button class="tool-card" type="button" data-page="setupPage" id="setupTool">
+            <span class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+            </span>
+            <span>
+              <strong id="setupToolTitle">Setup Checklist</strong>
+              <small id="setupToolSubtitle">Ready the board and decks</small>
+            </span>
+          </button>
+
+          <button class="tool-card" type="button" data-page="dicePage" data-requires-setup="true">
+            <span class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <rect x="4" y="4" width="16" height="16" rx="4" />
+                <circle cx="9" cy="9" r="1" />
+                <circle cx="15" cy="9" r="1" />
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="9" cy="15" r="1" />
+                <circle cx="15" cy="15" r="1" />
+              </svg>
+            </span>
+            <span>
+              <strong>Dice Roller</strong>
+              <small>Player attack rolls</small>
+            </span>
+          </button>
+
+          <button class="tool-card" type="button" data-page="rubricPage" data-requires-setup="true">
+            <span class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path d="M8 4h8l2 3v13H6V7z" />
+                <path d="M9 10h6" />
+                <path d="M9 14h6" />
+                <path d="M9 18h4" />
+              </svg>
+            </span>
+            <span>
+              <strong>Judge Rubric</strong>
+              <small>Score debate encounters</small>
+            </span>
+          </button>
+
+          <button class="tool-card" type="button" data-page="bossPage" data-requires-setup="true">
+            <span class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path d="M4 19h16" />
+                <path d="M6 19 5 8l5 4 2-7 2 7 5-4-1 11" />
+                <path d="M9 15h6" />
+              </svg>
+            </span>
+            <span>
+              <strong>Boss Fight</strong>
+              <small>Rift King battle tools</small>
+            </span>
+          </button>
+        </section>
+
+      </section>
+
+      <section class="view tool-page" id="setupPage">
+        <button class="return-button" type="button" data-page="mainPage">Return to Main Page</button>
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Setup Checklist</h2>
+            <span id="setupProgress">0/6 ready</span>
+          </div>
+          <ul class="checklist">
+            <li><label><input type="checkbox" /> Map board is centered.</label></li>
+            <li><label><input type="checkbox" /> Four character boards are chosen.</label></li>
+            <li><label><input type="checkbox" /> Team health starts at 50.</label></li>
+            <li><label><input type="checkbox" /> Each player starts with 20 gold.</label></li>
+            <li><label><input type="checkbox" /> Award cards are revealed.</label></li>
+            <li><label><input type="checkbox" /> Card decks are placed by type.</label></li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="view tool-page" id="setupCompletePage">
+        <article class="panel celebration-panel">
+          <div class="celebration-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+          </div>
+          <p class="eyebrow">Setup Complete</p>
+          <h2>Ready to play!</h2>
+          <p>All pieces, decks, player boards, and starting resources are set for the adventure.</p>
+          <button class="start-button" type="button" data-page="mainPage">Return to Main Page</button>
+        </article>
+      </section>
+
+      <section class="view tool-page" id="dicePage">
+        <button class="return-button" type="button" data-page="mainPage">Return to Main Page</button>
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Dice Roller</h2>
+            <span id="lastRoll">No roll yet</span>
+          </div>
+          <div class="dice-stage" aria-live="polite">
+            <div class="rolling-die die-d10" id="rollingDie" aria-label="Dice result">
+              <svg class="stage-die-icon d10-shape" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 4 54 24 32 60 10 24Z" />
+                <path d="M32 4v56" />
+                <path d="M10 24h44" />
+                <path d="M32 4 22 24l10 36 10-36Z" />
+              </svg>
+            </div>
+            <div>
+              <strong id="diceStageResult">Ready to roll</strong>
+              <p id="diceStageHint">Roll D10 for player attacks.</p>
+              <p class="attack-reminder" id="attackReminder" hidden>
+                Reminder: Your final attack = this result + your character strength!
+              </p>
+            </div>
+          </div>
+          <div class="dice-layout">
+            <button type="button" class="dice-button" data-sides="10">
+              <svg class="poly-die" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 4 54 24 32 60 10 24Z" />
+                <path d="M32 4v56" />
+                <path d="M10 24h44" />
+                <path d="M32 4 22 24l10 36 10-36Z" />
+              </svg>
+              <span>
+                <strong>Roll D10</strong>
+                <small>Player attack</small>
+              </span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section class="view tool-page" id="bossPage">
+        <section class="boss-hero" aria-labelledby="boss-title">
+          <div>
+            <p class="eyebrow">Final Boss Fight</p>
+            <h1 id="boss-title">Rift King Encounter</h1>
+            <p class="hero-helper">Survive five stages: three clashes of steel and two trials of debate.</p>
+          </div>
+          <button class="return-button boss-return surrender-button" type="button" id="surrenderBoss">Surrender</button>
+        </section>
+
+        <section class="boss-vitals" aria-label="Boss fight health">
+          <div class="vital-card team-vital">
+            <div class="vital-heading">
+              <span>Team Health</span>
+              <strong id="bossTeamHealth">50/50</strong>
+            </div>
+            <div class="health-bar" aria-hidden="true">
+              <span id="bossTeamHealthFill"></span>
+            </div>
+          </div>
+          <div class="vital-card boss-vital">
+            <div class="vital-heading">
+              <span>Rift King Health</span>
+              <strong id="bossHealth">250/250</strong>
+            </div>
+            <div class="health-bar" aria-hidden="true">
+              <span id="bossHealthFill"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="boss-stage-card" aria-live="polite">
+          <div class="panel-heading">
+            <h2 id="bossStageTitle">Stage 1: Fight</h2>
+            <span id="bossStageCounter">1/5</span>
+          </div>
+          <div class="stage-track" aria-label="Boss fight stage tracker">
+            <div class="stage-step is-current" data-stage-step="0">
+              <span class="stage-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 4l15 15" />
+                  <path d="M19 4 4 19" />
+                  <path d="M3 3l4 1-3 3z" />
+                  <path d="M21 3l-1 4-3-3z" />
+                </svg>
+              </span>
+              <span>Fight</span>
+            </div>
+            <div class="stage-step" data-stage-step="1">
+              <span class="stage-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 5h16v11H8l-4 4z" />
+                  <path d="M8 9h8" />
+                  <path d="M8 12h6" />
+                </svg>
+              </span>
+              <span>Debate</span>
+            </div>
+            <div class="stage-step" data-stage-step="2">
+              <span class="stage-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 4l15 15" />
+                  <path d="M19 4 4 19" />
+                  <path d="M3 3l4 1-3 3z" />
+                  <path d="M21 3l-1 4-3-3z" />
+                </svg>
+              </span>
+              <span>Fight</span>
+            </div>
+            <div class="stage-step" data-stage-step="3">
+              <span class="stage-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 5h16v11H8l-4 4z" />
+                  <path d="M8 9h8" />
+                  <path d="M8 12h6" />
+                </svg>
+              </span>
+              <span>Debate</span>
+            </div>
+            <div class="stage-step" data-stage-step="4">
+              <span class="stage-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 4l15 15" />
+                  <path d="M19 4 4 19" />
+                  <path d="M3 3l4 1-3 3z" />
+                  <path d="M21 3l-1 4-3-3z" />
+                </svg>
+              </span>
+              <span>Fight</span>
+            </div>
+          </div>
+          <p id="bossStageHint">Fight stage: players may attack or use an item on their turn.</p>
+          <div class="boss-stage-actions">
+            <button type="button" id="prevBossStage">Previous Stage</button>
+            <button type="button" id="nextBossStage">Next Stage</button>
+          </div>
+        </section>
+
+        <article class="panel boss-main-panel">
+          <div class="boss-grid">
+            <section class="player-action-card">
+              <div class="panel-heading">
+                <h2>Player Turn</h2>
+                <span id="playerActionStatus">Choose an action</span>
+              </div>
+              <div class="player-action-grid">
+                <button type="button" class="dice-button" id="rollBossPlayerAttack">
+                  <svg class="poly-die" id="bossPlayerRollIcon" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M32 4 54 24 32 60 10 24Z" />
+                    <path d="M32 4v56" />
+                    <path d="M10 24h44" />
+                    <path d="M32 4 22 24l10 36 10-36Z" />
+                  </svg>
+                  <span>
+                    <strong id="bossPlayerRollLabel">Roll D10</strong>
+                    <small id="bossPlayerRollResult">No roll yet</small>
+                  </span>
+                </button>
+                <button type="button" class="item-button" id="useBossItem">Use Item</button>
+              </div>
+              <p class="boss-action-note" id="bossPlayerRollHint">Roll, add character strength, then enter final damage.</p>
+              <label class="damage-entry">
+                Final damage to Rift King
+                <span>
+                  <input type="number" id="bossDamageInput" min="0" inputmode="numeric" placeholder="D10 + strength" />
+                  <button type="button" id="applyBossDamage">Apply Damage</button>
+                </span>
+              </label>
+            </section>
+
+            <section class="boss-roll-card" aria-live="polite">
+              <svg class="boss-die-icon" id="bossActionIcon" viewBox="0 0 64 64" aria-hidden="true">
+                <g class="boss-d20-icon">
+                  <path d="M32 4 56 18v28L32 60 8 46V18Z" />
+                  <path d="M32 4 8 46h48Z" />
+                  <path d="M8 18h48L32 60Z" />
+                  <path d="M32 4v56" />
+                  <path d="M8 18l48 28" />
+                  <path d="M56 18 8 46" />
+                </g>
+                <g class="boss-rubric-icon">
+                  <path d="M10 12h44v30H22L10 52Z" />
+                  <path d="M20 22h24" />
+                  <path d="M20 30h20" />
+                  <path d="M20 38h14" />
+                </g>
+              </svg>
+              <div>
+                <strong id="bossRollResult">Ready for the Rift King's attack</strong>
+                <p id="bossRollHint">Roll D20 to deal that much damage to team health.</p>
+              </div>
+              <button type="button" class="finish-scoring-button" id="rollBossAttack">Roll D20 Boss Attack</button>
+            </section>
+          </div>
+        </article>
+      </section>
+
+      <section class="view tool-page" id="rubricPage">
+        <button class="return-button" type="button" data-page="mainPage">Return to Main Page</button>
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Judge Rubric</h2>
+            <span>Score both debaters</span>
+          </div>
+          <div class="rubric-grid">
+            <section class="rubric-card" aria-labelledby="playerOneRubric">
+              <div class="rubric-card-heading">
+                <h3 id="playerOneRubric">Player 1</h3>
+                <strong class="rubric-total">0/20</strong>
+              </div>
+              <div class="rubric-list">
+                <label>
+                  <span>Listening and responsive</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+                <label>
+                  <span>Clear reasoning</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+                <label>
+                  <span>Respectful tone</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+                <label>
+                  <span>Persuasive example</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+              </div>
+            </section>
+
+            <section class="rubric-card" aria-labelledby="playerTwoRubric">
+              <div class="rubric-card-heading">
+                <h3 id="playerTwoRubric">Player 2</h3>
+                <strong class="rubric-total">0/20</strong>
+              </div>
+              <div class="rubric-list">
+                <label>
+                  <span>Listening and responsive</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+                <label>
+                  <span>Clear reasoning</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+                <label>
+                  <span>Respectful tone</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+                <label>
+                  <span>Persuasive example</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+              </div>
+            </section>
+          </div>
+          <button class="finish-scoring-button" type="button" id="finishScoring">Finish Scoring</button>
+        </article>
+      </section>
+
+      <section class="view tool-page" id="bossRubricPage">
+        <button class="return-button" type="button" data-page="bossPage">Return to Boss Fight</button>
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Boss Debate Rubric</h2>
+            <span>Winner earns an extra boss turn</span>
+          </div>
+          <div class="rubric-grid">
+            <section class="rubric-card" aria-labelledby="bossPlayerOneRubric">
+              <div class="rubric-card-heading">
+                <h3 id="bossPlayerOneRubric">Player 1</h3>
+                <strong class="rubric-total">0/20</strong>
+              </div>
+              <div class="rubric-list">
+                <label>
+                  <span>Listening and responsive</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+                <label>
+                  <span>Clear reasoning</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+                <label>
+                  <span>Respectful tone</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+                <label>
+                  <span>Persuasive example</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+              </div>
+            </section>
+
+            <section class="rubric-card" aria-labelledby="bossPlayerTwoRubric">
+              <div class="rubric-card-heading">
+                <h3 id="bossPlayerTwoRubric">Player 2</h3>
+                <strong class="rubric-total">0/20</strong>
+              </div>
+              <div class="rubric-list">
+                <label>
+                  <span>Listening and responsive</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+                <label>
+                  <span>Clear reasoning</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+                <label>
+                  <span>Respectful tone</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+                <label>
+                  <span>Persuasive example</span>
+                  <span class="score-row">
+                    <input type="range" min="0" max="5" value="0" />
+                    <strong class="score-value">0</strong>
+                  </span>
+                </label>
+              </div>
+            </section>
+          </div>
+          <p class="boss-action-note">After judging, return to the boss fight and grant the debate winner one extra attack or item-use turn.</p>
+          <button class="finish-scoring-button" type="button" id="finishBossScoring">Finish Scoring</button>
+        </article>
+      </section>
+
+      <section class="view tool-page" id="bossDebateResultPage">
+        <article class="panel celebration-panel">
+          <div class="celebration-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M8 21h8" />
+              <path d="M12 17v4" />
+              <path d="M7 4h10v5a5 5 0 0 1-10 0z" />
+              <path d="M5 6H3a4 4 0 0 0 4 4" />
+              <path d="M19 6h2a4 4 0 0 1-4 4" />
+            </svg>
+          </div>
+          <p class="eyebrow">Boss Debate Complete</p>
+          <h2 id="bossDebateWinnerTitle">Congrats, Player 1!</h2>
+          <p id="bossDebateWinnerDetail">Player 1 won this boss debate stage.</p>
+          <p class="reward-reminder">Grant the winner one extra attack or item-use turn against the Rift King.</p>
+          <button class="start-button" type="button" data-page="bossPage">Return to Boss Fight</button>
+        </article>
+      </section>
+
+      <section class="view tool-page" id="debateResultPage">
+        <article class="panel celebration-panel">
+          <div class="celebration-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M8 21h8" />
+              <path d="M12 17v4" />
+              <path d="M7 4h10v5a5 5 0 0 1-10 0z" />
+              <path d="M5 6H3a4 4 0 0 0 4 4" />
+              <path d="M19 6h2a4 4 0 0 1-4 4" />
+            </svg>
+          </div>
+          <p class="eyebrow">Debate Complete</p>
+          <h2 id="debateWinnerTitle">Congrats, Player 1!</h2>
+          <p id="debateWinnerDetail">Player 1 won this debate encounter.</p>
+          <p class="reward-reminder">Reminder: Check the debate card for the specific reward.</p>
+          <button class="start-button" type="button" data-page="mainPage">Return to Main Page</button>
+        </article>
+      </section>
+
+      <section class="view tool-page" id="gameOverPage">
+        <article class="panel celebration-panel sad-panel">
+          <div class="sad-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M12 3 4 8v6c0 4 3 7 8 7s8-3 8-7V8z" />
+              <path d="M9 10h.01" />
+              <path d="M15 10h.01" />
+              <path d="M8 16c2-2 6-2 8 0" />
+            </svg>
+          </div>
+          <p class="eyebrow">The Quest Falls Silent</p>
+          <h2>Game Over</h2>
+          <p>The team health reached 0. Regroup, reset the realm, and begin a new run.</p>
+          <button class="start-button" type="button" id="startNewGame">Start New Game</button>
+        </article>
+      </section>
+
+      <section class="view tool-page" id="victoryPage">
+        <article class="panel celebration-panel">
+          <div class="celebration-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M8 21h8" />
+              <path d="M12 17v4" />
+              <path d="M7 4h10v5a5 5 0 0 1-10 0z" />
+              <path d="M5 6H3a4 4 0 0 0 4 4" />
+              <path d="M19 6h2a4 4 0 0 1-4 4" />
+            </svg>
+          </div>
+          <p class="eyebrow">The Rift Is Sealed</p>
+          <h2>Victory!</h2>
+          <p>The Rift King has been defeated. The kingdom stands together again.</p>
+          <p class="reward-reminder">Reminder: Calculate the Most Valuable Adventurer before closing the game.</p>
+          <button class="start-button" type="button" id="startNewGameVictory">Start New Game</button>
+        </article>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="setupWarning" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="setupWarningTitle">
+        <p class="eyebrow">Hold on, adventurer</p>
+        <h2 id="setupWarningTitle">Game is not set up yet</h2>
+        <p>Finish the setup checklist first, or continue if your table has already handled setup physically.</p>
+        <div class="modal-actions">
+          <button class="start-button" type="button" id="setUpFirst">Set up first</button>
+          <button class="secondary-button" type="button" id="continueAnyway">Continue anyway</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="surrenderWarning" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="surrenderWarningTitle">
+        <p class="eyebrow">Surrender?</p>
+        <h2 id="surrenderWarningTitle">Are you sure you want to give up this game?</h2>
+        <p>By continuing, you will start a new game from the beginning.</p>
+        <div class="modal-actions">
+          <button class="danger-button" type="button" id="confirmSurrender">Yes, surrender</button>
+          <button class="secondary-button" type="button" id="cancelSurrender">Keep fighting</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
