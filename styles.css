@@ -291,6 +291,7 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
+  text-decoration: none;
   background: rgba(255, 250, 240, 0.74);
 }
 
@@ -390,6 +391,157 @@ h1 {
 
 #bossPage.tool-page {
   max-width: 1120px;
+}
+
+.digital-page {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.digital-hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.digital-status {
+  display: grid;
+  gap: 8px;
+  min-width: 180px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 250, 240, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.digital-status span {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.digital-status strong {
+  color: var(--accent-strong);
+}
+
+.digital-game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+}
+
+.digital-map-panel {
+  min-height: 560px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 250, 240, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.digital-map {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px dashed #b8a98f;
+  border-radius: 8px;
+  background: #fffdf7;
+}
+
+.digital-map-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #b8a98f;
+  stroke-width: 1.1;
+}
+
+.digital-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  width: 94px;
+  min-height: 76px;
+  padding: 8px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--panel);
+  transform: translate(-50%, -50%);
+}
+
+.digital-node strong,
+.digital-node small,
+.digital-node span {
+  display: block;
+  text-align: center;
+}
+
+.digital-node small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.digital-node span {
+  min-height: 1em;
+  color: var(--accent-strong);
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.digital-node.is-reachable {
+  border-color: var(--accent);
+}
+
+.digital-node.is-current {
+  border-color: var(--warning);
+  background: rgba(182, 83, 59, 0.1);
+}
+
+.digital-node:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.digital-side-panel {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.digital-player-list {
+  display: grid;
+  gap: 8px;
+}
+
+.digital-player {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fffdf7;
+}
+
+.digital-player.is-active {
+  border-color: var(--warning);
+  background: rgba(182, 83, 59, 0.1);
+}
+
+.digital-player span {
+  color: var(--muted);
+  font-weight: 800;
 }
 
 .return-button {
@@ -1063,7 +1215,9 @@ h1 {
 
   .hero,
   .boss-hero,
+  .digital-hero,
   .tool-grid,
+  .digital-game-layout,
   .checklist,
   .rubric-grid,
   .boss-vitals,

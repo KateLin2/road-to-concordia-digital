@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Road to Concordia Digital Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell digital-page">
+      <section class="digital-hero">
+        <div>
+          <p class="eyebrow">Road to Concordia</p>
+          <h1>Digital Map Phase</h1>
+          <p class="hero-helper">Placeholder map and tokens. The goal here is rules first, polish later.</p>
+        </div>
+        <div class="digital-status">
+          <span>Round <strong id="digitalRound">1</strong></span>
+          <span>Turn <strong id="digitalTurn">Player 1</strong></span>
+        </div>
+      </section>
+
+      <section class="digital-game-layout">
+        <article class="digital-map-panel">
+          <div class="digital-map" id="digitalMap" aria-label="Playable placeholder map">
+            <svg class="digital-map-lines" viewBox="0 0 100 100" aria-hidden="true">
+              <line x1="12" y1="50" x2="32" y2="24" />
+              <line x1="12" y1="50" x2="32" y2="76" />
+              <line x1="32" y1="24" x2="52" y2="50" />
+              <line x1="32" y1="76" x2="52" y2="50" />
+              <line x1="52" y1="50" x2="72" y2="24" />
+              <line x1="52" y1="50" x2="72" y2="76" />
+              <line x1="72" y1="24" x2="88" y2="50" />
+              <line x1="72" y1="76" x2="88" y2="50" />
+            </svg>
+          </div>
+        </article>
+
+        <aside class="digital-side-panel">
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>Players</h2>
+              <span id="digitalMoveHint">Choose a connected node</span>
+            </div>
+            <div class="digital-player-list" id="digitalPlayerList"></div>
+            <button class="finish-scoring-button" type="button" id="digitalEndTurn">End Turn</button>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>Encounter</h2>
+              <span id="digitalNodeType">Start</span>
+            </div>
+            <p id="digitalEncounterText">Move a player to trigger the node's encounter type.</p>
+          </article>
+        </aside>
+      </section>
+    </main>
+
+    <script src="digital-game.js"></script>
+  </body>
+</html>

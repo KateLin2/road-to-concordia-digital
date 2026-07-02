@@ -12,6 +12,7 @@ The companion app is designed to support the physical tabletop game rather than 
 - Team health tracker with shrink damage shortcut and low-health warning
 - D10 player attack dice roller
 - Judge rubric for regular debate encounters
+- Digital map phase prototype with placeholder nodes, player tokens, connected movement, turn order, and encounter prompts
 - Boss fight mode with:
   - Team and Rift King health bars
   - Five boss stages: Fight, Debate, Fight, Debate, Fight
